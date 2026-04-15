@@ -1,0 +1,99 @@
+:root {
+  --tk-bg: #ffffff;
+  --tk-text: #1a1a1a;
+  --tk-border: #e5e7eb;
+  --tk-primary: #3b82f6;
+  --tk-primary-fg: #ffffff;
+  --tk-hover: #f3f4f6;
+  --tk-radius: 8px;
+  --tk-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --tk-font: system-ui, -apple-system, sans-serif;
+}
+
+[data-theme='dark'] { /* or use prefers-color-scheme */
+  --tk-bg: #1f2937;
+  --tk-text: #f9fafb;
+  --tk-border: #374151;
+  --tk-primary: #3b82f6;
+  --tk-hover: #374151;
+}
+
+.tk-wrapper {
+  position: relative;
+  font-family: var(--tk-font);
+  color: var(--tk-text);
+  box-sizing: border-box;
+}
+
+.tk-wrapper * {
+  box-sizing: border-box;
+}
+
+.tk-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  background: var(--tk-bg);
+  color: var(--tk-text);
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius);
+  cursor: pointer;
+}
+
+.tk-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 50;
+  background: var(--tk-bg);
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius);
+  padding: 1rem;
+  box-shadow: var(--tk-shadow);
+  width: 280px;
+}
+
+.tk-calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.tk-calendar-header button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  color: var(--tk-text);
+}
+
+.tk-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.tk-day {
+  background: none;
+  border: none;
+  padding: 0.5rem 0;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 4px;
+  color: var(--tk-text);
+}
+
+.tk-day:hover {
+  background: var(--tk-hover);
+}
+
+.tk-day-outside {
+  opacity: 0.4;
+}
+
+.tk-day-today {
+  color: var(--tk-primary);
+  font-weight: bold;
+}
