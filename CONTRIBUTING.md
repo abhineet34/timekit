@@ -7,7 +7,7 @@ First off, thank you for considering contributing to TimeKit! It's people like y
 TimeKit is a monorepo constructed using `pnpm workspaces`.
 It is divided into multiple packages:
 - `packages/core` - Headless UI constraints, Calendar generation logic, Validation parsing.
-- `packages/react` - Bound React components utilizing `@timekit/core`.
+- `packages/react` - Bound React components utilizing `@abhineet-labs/core`.
 - `apps/demo` - Next.js testbed and docs generator.
 
 ## Getting Started

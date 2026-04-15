@@ -12,7 +12,7 @@
     "react": "^18",
     "react-dom": "^18",
     "next": "14.2.3",
-    "@timekit/react": "workspace:*"
+    "@abhineet-labs/react": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5",

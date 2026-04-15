@@ -1,5 +1,5 @@
-import { DateTimePicker } from "@timekit/react";
-import "@timekit/react/styles.css";
+import { DateTimePicker } from "@abhineet-labs/react";
+import "@abhineet-labs/react/styles.css";
 
 export default function Home() {
   return (

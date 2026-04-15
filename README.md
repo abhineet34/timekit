@@ -13,24 +13,24 @@ TimeKit is a highly customizable, accessible, neutral, and performance-conscious
 
 ## Packages
 
-- `@timekit/core` - The robust, headless state machine and calendar math engine.
-- `@timekit/react` - Our flagship React component. Drop-in, customizable `<DateTimePicker />`.
+- `@abhineet-labs/core` - The robust, headless state machine and calendar math engine.
+- `@abhineet-labs/react` - Our flagship React component. Drop-in, customizable `<DateTimePicker />`.
 
 ## Installation
 
 ```bash
-npm install @timekit/react
+npm install @abhineet-labs/react
 # or
-pnpm add @timekit/react
+pnpm add @abhineet-labs/react
 # or
-yarn add @timekit/react
+yarn add @abhineet-labs/react
 ```
 
 ## Quick Start (React)
 
 ```tsx
-import { DateTimePicker } from '@timekit/react';
-import '@timekit/react/styles.css'; // Optional: import default styling
+import { DateTimePicker } from '@abhineet-labs/react';
+import '@abhineet-labs/react/styles.css'; // Optional: import default styling
 
 export default function BookingForm() {
   return (

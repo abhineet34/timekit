@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { TimeKitValue, TimeKitState, getMonthGrid, toIsoDateString, format } from '@timekit/core';
+import { TimeKitValue, TimeKitState, getMonthGrid, toIsoDateString, format } from '@abhineet-labs/core';
 
 export type DisabledDate = string; // YYYY-MM-DD
 export type DisabledDatesProp = DisabledDate[] | ((date: string) => boolean);
