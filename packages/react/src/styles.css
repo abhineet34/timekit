@@ -97,3 +97,136 @@
   color: var(--tk-primary);
   font-weight: bold;
 }
+
+/* Premium Range Picker UI (Google Analytics Style) */
+.tk-google-range-picker {
+  display: flex;
+  background: var(--tk-bg);
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius);
+  box-shadow: var(--tk-shadow);
+  color: var(--tk-text);
+  font-family: var(--tk-font);
+  overflow: hidden;
+  max-width: fit-content;
+}
+
+.tk-presets-sidebar {
+  width: 180px;
+  border-right: 1px solid var(--tk-border);
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0;
+  background: #f9fafb; /* Slightly darker aside */
+}
+
+[data-theme='dark'] .tk-presets-sidebar {
+  background: #111827;
+}
+
+.tk-preset-btn {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  color: var(--tk-text);
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.tk-preset-btn:hover {
+  background: var(--tk-hover);
+  color: var(--tk-primary);
+}
+
+.tk-range-main {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tk-range-inputs {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tk-range-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.tk-range-field label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.tk-range-field input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--tk-border);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  width: 140px;
+  background: var(--tk-bg);
+  color: var(--tk-text);
+}
+
+.tk-range-calendars-container {
+  display: flex;
+  gap: 2rem;
+  position: relative;
+  align-items: flex-start;
+}
+
+.tk-range-calendar {
+  width: 260px;
+}
+
+.tk-nav-btn {
+  position: absolute;
+  top: 0;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  color: #6b7280;
+}
+
+.tk-nav-btn:hover {
+  color: var(--tk-text);
+}
+
+.tk-prev { left: -10px; }
+.tk-next { right: -10px; }
+
+.tk-day-label {
+  font-size: 0.75rem;
+  text-align: center;
+  color: #9ca3af;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.tk-day-selected {
+  background: var(--tk-primary);
+  color: var(--tk-primary-fg);
+  border-radius: 50%;
+}
+
+.tk-day-selected:hover {
+  background: #2563eb; /* darker primary */
+}
+
+.tk-day-in-range {
+  background: #eff6ff; /* light blue */
+  border-radius: 0; /* flat edges between selected */
+}
+
+[data-theme='dark'] .tk-day-in-range {
+  background: #1e3a8a;
+}

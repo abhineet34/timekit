@@ -54,6 +54,9 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
   const [isOpen, setIsOpen] = React.useState(false);
   const containerRef = React.useRef<HTMLDivElement>(null);
   
+  // Navigation
+  const [currentDate, setCurrentDate] = React.useState(() => new Date());
+  
   // Close when clicking outside
   React.useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -68,7 +71,7 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
   }, [isOpen]);
 
   const toggleOpen = () => {
-    if (!disabled) setIsOpen(!isOpen);
+    if (!disabled) setIsOpen(prev => !prev);
   };
 
   const handleSelectDate = (date: Date) => {
@@ -78,18 +81,23 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
     if (!isControlled) setInternalValue(newValue);
     if (onChange) onChange(newValue);
     
-    if (mode === 'date') {
-      setIsOpen(false);
-    }
+    // Defer closing slightly so animation feels smooth
+    setTimeout(() => setIsOpen(false), 50);
   };
 
-  // Basic styling for the MVP implementation
+  const getDisplayValue = () => {
+    if (!currentValue) return '';
+    return currentValue.mode === 'range' 
+      ? `${currentValue.start} - ${currentValue.end}` 
+      : currentValue.value;
+  };
+
   return (
     <div className={`tk-wrapper ${className}`} ref={containerRef}>
       <input 
         type="text" 
         readOnly 
-        value={currentValue?.value || ''} 
+        value={getDisplayValue() || ''} 
         placeholder={placeholder}
         onClick={toggleOpen}
         disabled={disabled}
@@ -101,23 +109,31 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
       {isOpen && (
         <div className="tk-popover" role="dialog" aria-label="Date picker">
           {mode !== 'time' && (
-            <div className="tk-calendar">
+            <div className="tk-range-calendar">
               <div className="tk-calendar-header">
-                <button aria-label="Previous month">&lt;</button>
-                <span>{new Date().toLocaleDateString(locale, { month: 'long', year: 'numeric'})}</span>
-                <button aria-label="Next month">&gt;</button>
+                <button aria-label="Previous month" className="tk-nav-btn" style={{position:'static'}} onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1))}>&lt;</button>
+                <span>{currentDate.toLocaleDateString(locale, { month: 'long', year: 'numeric'})}</span>
+                <button aria-label="Next month" className="tk-nav-btn" style={{position:'static'}} onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1))}>&gt;</button>
               </div>
               <div className="tk-calendar-grid">
-                {getMonthGrid(new Date().getFullYear(), new Date().getMonth()).map((day, i) => (
-                  <button 
-                    key={i} 
-                    className={`tk-day ${!day.isCurrentMonth ? 'tk-day-outside' : ''} ${day.isToday ? 'tk-day-today' : ''}`}
-                    onClick={() => handleSelectDate(day.date)}
-                    aria-label={format(day.date, locale)}
-                  >
-                    {day.date.getDate()}
-                  </button>
+                 {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(d => (
+                  <div key={d} className="tk-day-label">{d}</div>
                 ))}
+                {getMonthGrid(currentDate.getFullYear(), currentDate.getMonth()).map((day, i) => {
+                   const dateStr = toIsoDateString(day.date);
+                   const isSelected = currentValue?.mode !== 'range' && currentValue?.value === dateStr;
+                   
+                   return (
+                     <button 
+                       key={i} 
+                       className={`tk-day ${!day.isCurrentMonth ? 'tk-day-outside' : ''} ${day.isToday ? 'tk-day-today' : ''} ${isSelected ? 'tk-day-selected' : ''}`}
+                       onClick={() => handleSelectDate(day.date)}
+                       aria-label={format(day.date, locale)}
+                     >
+                       {day.date.getDate()}
+                     </button>
+                   );
+                })}
               </div>
             </div>
           )}
