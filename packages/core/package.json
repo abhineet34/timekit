@@ -1,5 +1,5 @@
 {
-  "name": "@abhineet-labs/core",
+  "name": "@abhineet-labs/timekit-core",
   "version": "0.1.0",
   "main": "./dist/index.cjs",
   "types": "./dist/index.d.ts",
